@@ -1,33 +1,37 @@
 .page {
-  --background: #fafafa;
-  --foreground: #fff;
+  --background: #0f0e10;
+  --foreground: rgba(255,255,255,0.03);
 
-  --text-primary: #000;
-  --text-secondary: #666;
+  --text-primary: #E6E1DF;
+  --text-secondary: #BEB3AC;
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+  --button-primary-hover: #53242a; /* Berry touch */
+  --button-secondary-hover: rgba(255,255,255,0.03);
+  --button-secondary-border: rgba(255,255,255,0.04);
 
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-geist-sans);
+  font-family: var(--font-cormorant), serif;
   background-color: var(--background);
+  padding: 48px 0;
 }
 
 .main {
   display: flex;
   flex: 1;
   width: 100%;
-  max-width: 800px;
+  max-width: 980px;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
+  background: linear-gradient(180deg, rgba(39,36,47,0.72), rgba(27,24,30,0.8));
+  padding: 64px 48px;
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  border: 1px solid rgba(255,255,255,0.02);
 }
 
 .intro {
@@ -39,19 +43,22 @@
 }
 
 .intro h1 {
-  max-width: 320px;
-  font-size: 40px;
+  max-width: 520px;
+  font-size: 48px;
   font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   text-wrap: balance;
   color: var(--text-primary);
+  font-family: var(--font-playfair), serif;
+  text-transform: none;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.7);
 }
 
 .intro p {
-  max-width: 440px;
+  max-width: 640px;
   font-size: 18px;
-  line-height: 32px;
+  line-height: 1.8;
   text-wrap: balance;
   color: var(--text-secondary);
 }
@@ -74,20 +81,23 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--button-secondary-border);
+  transition: 0.18s ease;
   cursor: pointer;
   width: fit-content;
   font-weight: 500;
+  color: var(--text-primary);
+  background: transparent;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
+.primary {
+  background: linear-gradient(180deg, #6B212C, #4a191f);
+  color: #fff;
   gap: 8px;
+  box-shadow: 0 8px 30px rgba(107,33,44,0.28);
 }
 
 a.secondary {
@@ -129,14 +139,6 @@ a.secondary {
   }
 
   .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+    /* keep dark aesthetic, variables already set for gothic theme */
   }
 }

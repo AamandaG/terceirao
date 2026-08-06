@@ -1,24 +1,26 @@
 :root {
-  --background: #f4f7fb;
-  --surface: #ffffff;
-  --surface-strong: #f1f5fb;
-  --foreground: #10233f;
-  --muted: #5a6b8c;
-  --accent: #4d7cff;
-  --accent-soft: rgba(77, 124, 255, 0.15);
-  --border: rgba(16, 35, 63, 0.08);
+  /* Winter palette - light theme */
+  --background: #DCE0E8; /* Snowflake */
+  --surface: #BEB3AC; /* FrostySilver */
+  --surface-strong: #FFFFFF;
+  --foreground: #27363F; /* Pine */
+  --muted: #685652; /* Branch */
+  --accent: #8EA1AE; /* Mist */
+  --accent-soft: rgba(142, 161, 174, 0.15);
+  --border: rgba(39, 54, 63, 0.08); /* Pine as subtle border */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #09101d;
-    --surface: #101826;
-    --surface-strong: #131d2b;
-    --foreground: #f4f7fb;
-    --muted: #9bb0d7;
-    --accent: #8aa6ff;
-    --accent-soft: rgba(138, 166, 255, 0.16);
-    --border: rgba(255, 255, 255, 0.08);
+    /* Winter palette - dark theme */
+    --background: #27363F; /* Pine */
+    --surface: #1F2A2E;
+    --surface-strong: #14191C;
+    --foreground: #DCE0E8; /* Snowflake */
+    --muted: #BEB3AC; /* FrostySilver */
+    --accent: #6B212C; /* Berry */
+    --accent-soft: rgba(107, 33, 44, 0.16);
+    --border: rgba(220, 224, 232, 0.06);
   }
 }
 
@@ -37,10 +39,16 @@ body {
   display: flex;
   flex-direction: column;
   color: var(--foreground);
-  background: radial-gradient(circle at top left, rgba(77, 124, 255, 0.14), transparent 25%),
-    radial-gradient(circle at bottom right, rgba(77, 124, 255, 0.12), transparent 22%),
-    var(--background);
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--background);
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+    url('/gothic-pattern.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: multiply;
+  font-family: var(--font-cormorant), serif;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -79,15 +87,17 @@ select {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(244, 247, 251, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+  background: rgba(39,36,47,0.72);
+  backdrop-filter: blur(8px) saturate(0.8);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
 }
 
 .site-header .brand span {
-  font-size: 1.15rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-family: var(--font-playfair), serif;
+  color: var(--foreground);
 }
 
 .site-nav ul {
@@ -99,11 +109,15 @@ select {
 .site-nav a {
   color: var(--muted);
   font-weight: 600;
-  transition: color 0.2s ease;
+  transition: color 0.18s ease, transform 0.18s ease;
+  padding: 6px 10px;
+  border-radius: 8px;
 }
 
 .site-nav a:hover {
   color: var(--foreground);
+  transform: translateY(-1px);
+  background: rgba(255,255,255,0.02);
 }
 
 .homepage-main {
@@ -161,11 +175,11 @@ select {
 }
 
 .feature-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.36));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 18px;
   padding: 1.75rem;
-  box-shadow: 0 18px 40px rgba(16, 35, 63, 0.06);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
 }
 
 .feature-card h2 {
@@ -244,9 +258,67 @@ select {
   flex-direction: column;
   justify-content: center;
   gap: 0.85rem;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(77, 124, 255, 0.12), rgba(77, 124, 255, 0.02));
-  border: 1px dashed rgba(77, 124, 255, 0.3);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.4));
+  border: 1px dashed rgba(255,255,255,0.03);
+}
+
+/* Decorative ornaments and frames */
+.brand-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.ornament-svg {
+  display: block;
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.ornament-svg.small {
+  width: 88px;
+  height: auto;
+  opacity: 0.4;
+}
+
+.card-frame {
+  position: relative;
+  border-radius: 12px;
+  background-clip: padding-box;
+  border: 1px solid rgba(255,255,255,0.02);
+  padding: 0.6rem;
+}
+
+.card-frame::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 8px;
+  border: 1px dashed rgba(255,255,255,0.02);
+  pointer-events: none;
+}
+
+.footer-deco .footer-frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.signature-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+/* small responsive tweaks for ornaments */
+@media (max-width: 640px) {
+  .ornament-svg { display: none; }
+  .footer-deco .footer-frame { flex-direction: column; gap: 8px; }
 }
 
 .gallery-card-placeholder h2 {
